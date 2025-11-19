@@ -37,7 +37,8 @@ def construct_AST_dict(expression):
     expression = expression.strip()
 
     # check paranthesis
-    is_parentheses_valid(expression)
+    if not is_parentheses_valid(expression):
+        raise ValueError('The paranthesis are not in well order')
 
     # This will remove any paratheses that are not useful, like `WHERE ( ((id=3 AND name='Godel')) )`
     while expression[0] == '(' and expression[-1] == ')':
